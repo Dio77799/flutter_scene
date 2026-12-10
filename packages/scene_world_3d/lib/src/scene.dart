@@ -767,10 +767,12 @@ base class Scene implements SceneGraph {
   /// passes it to its `errorBuilder`, or reports it and stays on its loading
   /// builder.
   static Future<void> initializeStaticResources() {
+    // Before the early return, so a scene built once a Flutter binding exists
+    // registers the listener that one built before it could not.
+    listenForMemoryPressure();
     if (_initializeStaticResources != null) {
       return _initializeStaticResources!;
     }
-    listenForMemoryPressure();
     _initializeStaticResources = _initializeGpuBackend()
         .then(
           (_) => Future.wait([

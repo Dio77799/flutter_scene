@@ -173,6 +173,7 @@
 * An app's lit `.fmat` material binds a placeholder shadow atlas when the scene casts no shadow, where it left the slot unbound (undefined on Vulkan).
 * `Scene.probeDepthConflicts` creates its transient depth buffer without shader read usage, which Vulkan forbids on a transient attachment.
 * `lighting_features` also compiles out `spot_shadows`, `pcss_shadows`, `variance_shadows`, and `shadow_transmission`, and a light asking for a compiled-out filter draws with `rotatedPoisson`.
+* A `Scene` built before a Flutter binding exists, such as at the top of a test's `main`, no longer throws registering the memory-pressure listener, which registers with the first `Scene` built once a binding does. A failed attempt used to turn the listener off for the rest of the process.
 
 ## 0.24.6
 

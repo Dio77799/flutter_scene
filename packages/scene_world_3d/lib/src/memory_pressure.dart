@@ -42,11 +42,20 @@ bool releaseRenderTargetsOnMemoryPressure = true;
 /// asking for it. Registered at initialization rather than at first render
 /// because loading is when an app is most likely to be pushed over a limit,
 /// and by then it should already be listening.
+///
+/// A host that cannot register yet, such as Flutter before a binding exists
+/// (a [Scene] built at the top of a test's `main`), leaves it unregistered,
+/// and the next [Scene] asks again. Not listening is no reason to fail the
+/// scene.
 @internal
 void listenForMemoryPressure() {
   if (isListeningForMemoryPressure || !isSceneHostInstalled) return;
+  try {
+    sceneHost.addMemoryPressureListener(handleMemoryPressure);
+  } catch (_) {
+    return;
+  }
   isListeningForMemoryPressure = true;
-  sceneHost.addMemoryPressureListener(handleMemoryPressure);
 }
 
 /// Whether [listenForMemoryPressure] has registered with the host.

@@ -69,8 +69,9 @@ final class FlutterSceneHost extends SceneHost {
   void afterFrame(VoidCallback callback) =>
       SchedulerBinding.instance.addPostFrameCallback((_) => callback());
 
-  // Asset loading already went through the root bundle by the time the
-  // engine asks, so a widgets binding exists.
+  // Throws before a widgets binding exists, as for a Scene built at the top
+  // of a test's main. listenForMemoryPressure then asks again with the next
+  // Scene.
   @override
   void addMemoryPressureListener(VoidCallback listener) =>
       WidgetsBinding.instance.addObserver(_MemoryPressureObserver(listener));
